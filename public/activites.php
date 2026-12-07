@@ -1,8 +1,10 @@
 <?php
 $titrePage = 'Catalogue';
-$activites = require __DIR__ . '/../src/donnees/demo.php';
-// Étape 1 : remplacer ce tableau de démonstration par les résultats d’une requête PDO.
+require __DIR__ . '/../src/bdd/connexion.php';
 require __DIR__ . '/../src/inclusions/entete.php';
+$sql = "SELECT * FROM activite WHERE date_activite >= NOW() ORDER BY date_activite ASC";
+$requete = $pdo->query($sql);
+$activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <main class="container py-5">
     <h1>Catalogue des activités</h1>
@@ -16,6 +18,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
                         <p><?= htmlspecialchars($activite['description'], ENT_QUOTES, 'UTF-8') ?></p>
                         <p class="mb-0"><strong><?= date('d/m/Y à H\hi', strtotime($activite['date_activite'])) ?></strong></p>
                         <p class="mb-0"><?= htmlspecialchars($activite['lieu'], ENT_QUOTES, 'UTF-8') ?> · <?= (int) $activite['capacite'] ?> places</p>
+                        <a class="btn btn-primary" href="activite.php?id=<?= (int) $activite['id'] ?>">Afficher</a>
                     </div>
                 </div>
             </article>
