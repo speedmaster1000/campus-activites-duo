@@ -8,7 +8,9 @@ $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <main class="container py-5">
     <h1>Catalogue des activités</h1>
-    <p class="text-secondary">Données de démonstration</p>
+    <?php if (empty($activites)): ?>
+        <p>Aucune activité à venir pour le moment.</p>
+    <?php else: ?>
     <div class="catalogue row g-3">
         <?php foreach ($activites as $activite): ?>
             <article class="col-md-6 col-lg-4">
@@ -24,5 +26,6 @@ $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
             </article>
         <?php endforeach; ?>
     </div>
+    <?php endif; ?>
 </main>
 <?php require __DIR__ . '/../src/inclusions/pied.php'; ?>
