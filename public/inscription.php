@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $message = "Adresse email invalide.";
         } else {
-            $sql = "SELECT id FROM compte WHERE email = ?";
+            $sql = "SELECT id_compte FROM compte WHERE email = ?";
             $requete = $pdo->prepare($sql);
             $requete->execute([$email]);
             $compte = $requete->fetch(PDO::FETCH_ASSOC);

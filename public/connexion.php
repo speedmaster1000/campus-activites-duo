@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $compte = $requete->fetch(PDO::FETCH_ASSOC);
 
         if ($compte && password_verify($motDePasse, $compte["mot_de_passe"])) {
-            $_SESSION["compte_id"] = $compte["id"];
+            $_SESSION["compte_id"] = $compte["id_compte"];
             $_SESSION["prenom"] = $compte["prenom"];
             $_SESSION["nom"] = $compte["nom"];
             header("Location: activites.php");
